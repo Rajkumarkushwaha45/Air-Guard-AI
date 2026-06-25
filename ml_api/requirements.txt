@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pandas
+scikit-learn
+pydantic
+xarray
+netcdf4
+scipy
+numpy
+xgboost
+requests

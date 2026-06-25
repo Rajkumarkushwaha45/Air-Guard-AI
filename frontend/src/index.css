@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --color-base-bg: var(--color-base-bg-val);
+  --color-glass-bg: var(--color-glass-bg-val);
+  --color-glass-border: var(--color-glass-border-val);
+  --color-accent-blue: var(--color-accent-blue-val);
+  --color-accent-cyan: var(--color-accent-cyan-val);
+  --color-accent-green: var(--color-accent-green-val);
+  --color-text-primary: var(--color-text-primary-val);
+  --color-text-secondary: var(--color-text-secondary-val);
+  --color-inner-card: var(--color-inner-card-val);
+  --color-inner-border: var(--color-inner-border-val);
+}
+
+:root {
+  color-scheme: light;
+  --color-base-bg-val: #f8fafc;
+  --color-glass-bg-val: rgba(255, 255, 255, 0.75);
+  --color-glass-border-val: rgba(14, 165, 233, 0.12);
+  --color-glass-shadow-val: 0 8px 32px 0 rgba(14, 165, 233, 0.06);
+  --color-accent-blue-val: #0ea5e9;
+  --color-accent-cyan-val: #38bdf8;
+  --color-accent-green-val: #22c55e;
+  --color-text-primary-val: #0f172a;
+  --color-text-secondary-val: #475569;
+  --color-inner-card-val: rgba(241, 245, 249, 0.6);
+  --color-inner-border-val: #e2e8f0;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-base-bg-val: #030508;
+  --color-glass-bg-val: rgba(10, 15, 25, 0.45);
+  --color-glass-border-val: rgba(0, 240, 255, 0.15);
+  --color-glass-shadow-val: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+  --color-accent-blue-val: #00f0ff;
+  --color-accent-cyan-val: #00ccff;
+  --color-accent-green-val: #00ff66;
+  --color-text-primary-val: #ffffff;
+  --color-text-secondary-val: #94a3b8;
+  --color-inner-card-val: rgba(255, 255, 255, 0.03);
+  --color-inner-border-val: rgba(255, 255, 255, 0.05);
+}
+
+body {
+  background-color: var(--color-base-bg-val);
+  color: var(--color-text-primary-val);
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Glassmorphism utilities */
+@utility glass {
+  background-color: var(--color-glass-bg-val);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-glass-border-val);
+  box-shadow: var(--color-glass-shadow-val);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+@utility text-glow-blue {
+  text-shadow: 0 0 10px var(--color-accent-blue-val);
+}
+
+@utility text-glow-green {
+  text-shadow: 0 0 10px var(--color-accent-green-val);
+}
+
+/* Custom Scrollbar for a sleek look */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05); 
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-glass-border-val); 
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-blue-val); 
+}
+
+/* Map override for light theme integration */
+.leaflet-container {
+  background: var(--color-base-bg-val) !important;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
